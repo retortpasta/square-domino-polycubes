@@ -1,0 +1,28 @@
+name: Verify the polycube census
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Compile the independent searches
+        run: |
+          c++ -O3 -std=c++17 -Wall -Wextra -pedantic enumerate.cpp -o /tmp/sd-boxes
+          c++ -O3 -std=c++17 -Wall -Wextra -pedantic projection.cpp -o /tmp/sd-projections
+          c++ -O3 -std=c++17 -Wall -Wextra -pedantic regular.cpp -o /tmp/sd-regular
+      - name: Reproduce the bounding-box census
+        run: |
+          /tmp/sd-boxes
+          /tmp/sd-boxes --json | diff -u data/balanced.json -
+      - name: Verify the projection census and extended lower bound
+        run: |
+          /tmp/sd-projections
+          /tmp/sd-projections --extended
+      - name: Exclude multiplicity 20 with regular edges
+        run: /tmp/sd-regular 20
+      - name: Recount faces and check the meshes
+        run: python3 verify_models.py

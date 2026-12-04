@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this unrefereed research note using the metadata below."
+title: "Polycubes with equally many square and domino faces"
+type: software
+authors:
+  - family-names: Saito
+    given-names: Yusuke
+date-released: 2026-12-04
+repository-code: "https://github.com/retortpasta/square-domino-polycubes"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Saito
+      given-names: Yusuke
+  title: "Polycubes with equally many square and domino faces"
+  year: 2026
+  month: 12
+  url: "https://github.com/retortpasta/square-domino-polycubes/blob/main/paper/main.pdf"

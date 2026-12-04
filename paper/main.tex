@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[hidelinks,pdfauthor={Yusuke Saito},pdftitle={Polycubes with equally many square and domino faces}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sz}[1]{\lvert#1\rvert}
+\newcommand{\per}{\operatorname{per}}
+\title{\vspace{-1em}Polycubes with equally many\\square and domino faces}
+\author{Yusuke Saito}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a face-connected union of unit cubes has equally many square and domino boundary faces and no larger face. The least positive common multiplicity is fourteen. Just one polycube realizes that multiplicity up to rigid motion, and its volume is ten. This proves optimality and uniqueness for George Sicherman's construction in the June 2014 \emph{Math Magic} problem. We prove the minimum multiplicity without computation by ruling out two small bounding boxes. A finite census supplies uniqueness and is checked by an independent enumeration using planar projections. With the additional requirement of a manifold boundary, we construct solid tori having $12h$ faces of each kind for every $h\ge4$.
+\end{abstract}
+
+\section{A ten-cube construction}
+A polycube is a finite face-connected collection of unit cubes on the cubic lattice. Its faces are maximal edge-connected sets of exposed unit squares in one plane with the same outward normal. A one-square face has area one, and a domino face consists of two squares sharing an edge. Write $f_1,f_2$ for their respective counts.
+
+For prescribed face areas, George Sicherman asked for the least possible common multiplicity. Erich Friedman's June 2014 table lists a ten-cube construction by Sicherman with fourteen square faces and fourteen domino faces as the smallest known multiplicity for areas one and two \cite{friedman}.
+\begin{theorem}\label{thm:main}
+If all faces of a polycube are squares or dominoes, and $f_1=f_2=n>0$, then $n\ge14$. At $n=14$ the polycube is unique up to translation and proper rotation and has volume ten.
+\end{theorem}
+\begin{figure}[h]
+\centering
+\includegraphics[width=.87\linewidth]{../assets/minimum.pdf}
+\caption{The unique minimizer. Colors distinguish square and domino faces. The three parallel layers describe every cube, including those hidden in the perspective view.}
+\end{figure}
+The historical construction has two edges with four incident boundary squares (Section~\ref{sec:census}). We permit such edge contacts throughout the minimum proof.
+
+\newpage
+\section{A geometric lower bound on the box}
+Let the surface area be $S$, the number of cubes $V$, and the number of pairs glued along a face $E$. Then
+\[
+S=6V-2E,\qquad E\ge V-1,\qquad S\le4V+2 .
+\]
+A balanced example has $S=3n$. Hence $n$ is even, and at $n=14$ at least ten cubes are necessary.
+
+Order the three spans of the smallest axis-aligned bounding box as $a\le b\le c$. Write $P_{xy},P_{xz},P_{yz}$ for the areas of the solid's coordinate projections. Every occupied line of cells has at least one exposed square at either end. Also, a connected planar set spanning $u$ rows and $v$ columns contains at least $u+v-1$ cells: along a growing spanning tree each added cell increases at most one span by one. Projection preserves connectivity. Consequently
+\begin{equation}\label{eq:projection}
+ 2(a+b+c)-3\le P_{xy}+P_{xz}+P_{yz}\le S/2 .
+\end{equation}
+
+\begin{lemma}\label{lem:thick}
+A polycube with at least three cubes, all of whose faces have area at most two, has span at least three in every direction.
+\end{lemma}
+\begin{proof}
+In a thickness-one solid, an end face contains every cell. In thickness two, orient the thin direction vertically. Each horizontal component in each of the two layers is an end face and has size at most two. Thus a cube has at most one horizontal neighbor and one vertical neighbor. The connected adjacency graph is a path or a cycle, with horizontal and vertical edges alternating.
+
+If two vertical edges occur, some two successive ones are separated by one horizontal edge. Their four cubes form a $2\times2$ square in a vertical plane, since the other two endpoints also share a face. The four vertices now have degree two, so this square is the whole solid and has a face of area four. If there is just one vertical edge, there are at most two horizontal ones. Three cubes are planar and have a face of area three. For four cubes, if the horizontal edges are parallel, the whole solid is planar. If they are perpendicular, the vertical pair and one horizontal neighbor lie in a supporting plane, exposing a connected three-square face on its outside. This proves the lemma.
+\end{proof}
+A one-cube solid and a two-cube solid have counts $(f_1,f_2)=(6,0)$ and $(2,4)$ respectively. For a smaller balanced example we therefore have $a,b,c\ge3$ and $S=3n\le36$. Formula~\eqref{eq:projection} gives $a+b+c\le10$. The only possible boxes are $3\times3\times3$ and $3\times3\times4$.
+
+
+\paragraph{The $3\times3\times4$ box.}
+The sum of the minimum projection areas is $5+6+6=17$, so $S\ge34$. As $S=3n$ is a multiple of six, a smaller balanced polycube in this box must have $S=36$. Its projection areas sum to at most $18$, so at least two projections attain their respective minima.
+
+In a minimum projection with spans $u,v$, every cut between consecutive coordinate levels is crossed by exactly one grid-graph edge. Indeed, a spanning tree has $u+v-2$ edges and must cross each of the $u+v-2$ cuts. If two distinct edges crossed one cut, they could be included together in a spanning tree, contradicting that count.
+
+Take the common axis of the two minimum projections. At each cut perpendicular to it there is exactly one cube adjacency: the unique projected crossing edges fix both transverse coordinates, and connectivity supplies a crossing. Each such adjacency is therefore a bridge. Any cycle of the cube adjacency graph lies in a single layer perpendicular to this axis. On a simple cycle all but at most one cell expose their upper unit squares, as at most one vertical edge crosses the cut immediately above the layer. Removing at most one vertex from a grid cycle leaves at least three connected squares, which would belong to a single face. Thus the adjacency graph is a tree and $S=4V+2$, incompatible with $S=36$.
+
+\newpage
+\section{Excluding the \texorpdfstring{$3\times3\times3$}{3 by 3 by 3} box}
+Use cube centers in $\{-1,0,1\}^3$. A box corner can have at most one neighbor, since any two neighbors and the corner would expose three joined squares on a supporting plane. If it has a neighbor on a box edge, any further neighbor of that neighbor would give the same obstruction on one of the two supporting planes through the box edge. In a connected solid spanning this box all corners are therefore empty.
+
+The remaining sites are the center, the six signed unit vectors (\emph{arms}) and the twelve sums of perpendicular signed unit vectors (\emph{elbows}). Each occupied arm can have at most one elbow neighbor, since any two such neighbors with the arm lie on that arm's outer supporting face. Without the center, every connected component then has at most three cells: it consists of at most one elbow and its arm neighbors, or an isolated arm. The center must be occupied.
+
+Let $d$ count occupied arms, $q$ the opposite pairs among them, and $L,B$ the elbows with one and two occupied arm neighbors respectively. Connectivity requires at least one such neighbor per occupied elbow. We have
+\[
+ L+2B\le d,\qquad L\ge6-d.
+\]
+The second bound holds because each missing arm $j$ requires an elbow $i+j$ on that supporting plane to attain the box span. Such an elbow has only the one occupied arm $i$ and so can serve only one missing arm. In particular $3\le d\le6$. If $d=4$ and $q=1$, the two missing arms both have occupied opposites. For each missing direction $j$, the center exposes its square with normal $j$. Of the three occupied arms perpendicular to $j$, at most one can also expose its square with this normal, since those squares adjoin the center's. This forces at least two elbows $i+j$ for each of the two missing arms, giving $L\ge4$ in this case.
+
+\paragraph{Counting domino joins.}
+In any polycube, let $T$ count all shared unit edges between squares belonging to the same boundary face, $K$ the perpendicular pairs of cube adjacencies at a cube, and $P$ the fully occupied planar $2\times2$ blocks. Then
+\[
+ T=4E-2K+4P .
+\]
+Indeed, each adjacency has four transverse directions in which its cubes might expose adjoining squares. Subtracting every transverse neighbor at either endpoint removes each perpendicular pair twice. If both neighbors in a given direction are present, that candidate was subtracted twice. These corrections count each full $2\times2$ block four times, one for each side.
+
+Write $k_0=\binom{d}{2}-q$. Here $E=d+L+2B$, $K=k_0+L+3B$, and $P=B$. For $K$, the center contributes $k_0$, the arms $L+2B$, and the doubly attached elbows $B$. Every complete $2\times2$ block includes the center, two arms and their elbow. With only squares and dominoes we have $T=f_2$, so balance requires $6V-2E=3T$. Substituting $V=1+d+L+B$ yields
+\[
+  L+8B=3k_0-4d+3.
+\]
+For $d=3$, the right side is $0$ or $-3$, whereas $L\ge3$. For $d=4$ it is $2$ or $-1$ according as $q=1$ or $2$; in the first case $L\ge4$. For $d=5$ we have $q=2$ and the right side is $7$, forcing $B=0$, $L=7>d$. For $d=6$ we have $q=3$, $L=0$, and the right side is $15$, not divisible by eight. Thus the cubic box admits no balanced example. The two box exclusions and the construction prove the minimum multiplicity, and $S\le4V+2$ proves the minimum volume.
+
+\newpage
+\section{Finite census for uniqueness}
+For the uniqueness assertion we classify all polycubes with $f_1+2f_2=S\le42$ and no larger faces. Equation~\eqref{eq:projection} gives $a+b+c\le12$. For each of the $53$ sorted positive triples satisfying this bound, the projection onto the $a\times b$ base is a connected spanning footprint $F$ satisfying
+\[
+ \sz F\le21-(a+c-1)-(b+c-1).
+\]
+We retain one footprint per orbit of the base rectangle's symmetries. This leaves $321$ footprint choices across the $53$ boxes.
+
+\paragraph{Layer recursion.} For a fixed $F$, grow the $c$ layers upwards as nonempty subsets of $F$. Successive layers overlap because a face path spanning the box must cross each cut. Suppose the current top layer is $L$ and append $M$, using $L=\varnothing$ initially. Let $A$ be the full surface of the prefix, including its top cap. Its new value is
+\[
+ A'=A+\per(M)+2\sz{M\setminus L},
+\]
+where $\per(M)$ counts exposed planar unit edges. Indeed each entering column adds a top and a bottom to the vertical surface, and $\per(M)$ lateral squares are introduced. The two sets $M\setminus L$ and $L\setminus M$ give complete horizontal patches facing in opposite directions on the joining plane. Reject a branch if one contains a connected component of more than two cells. Reject it also if the accumulated lateral squares with a fixed normal in a fixed plane contain a component of more than two squares. Further layers preserve those squares and their adjacencies.
+
+If $r$ layers remain and $m$ columns of $F$ have never been used, the final surface is at least $A'+4r+2m$: each later nonempty layer has perimeter at least four, and each missing column must enter once. At a leaf require that all of $F$ is used and the union of cubes is face-connected. Check the final cap and count all oriented coplanar components. These tests retain every admissible solid of surface at most $42$.
+
+\paragraph{Independent check.} The numbers of occupied column runs in the three coordinate directions sum to $S/2\le21$. Some direction has at most seven runs, hence at most seven cells in its projected footprint. A second program constructs free polyominoes from a single cell by adjoining each possible neighboring cell, and normalizes them under translations, rotations and reflections in the plane. This generates every connected footprint, since any spanning tree has an endpoint that can be removed while preserving connectivity. For areas one through seven the counts are $1,1,2,5,12,35,108$, giving $164$ footprints in all. Above each footprint it scans nonempty layers subject to the run bound. Each new run begins at an entering cell, so a transition from $L$ to $M$ adds exactly $\sz{M\setminus L}$ runs. Surface area rises by at least four per layer, providing a finite stopping rule. It recovers the same balanced representative \cite{code}. Extending the surface bound to $54$ requires at most nine runs in one direction. This larger census, available with the \texttt{-{}-extended} option of \texttt{projection.cpp}, gives no balanced shape at $n=16$ or $18$.
+
+\newpage
+\section{Census and equality}\label{sec:census}
+For each accepted stack, apply the $48$ signed coordinate permutations, translate the coordinate minima to zero, and retain the lexicographically first sorted coordinate list. The $35$ stacks from the footprint search give the following complete table. A class here permits reflections.
+\[
+\begin{array}{r|rrrc}
+S& V& f_1 & f_2 & \text{classes}\\\hline
+ 6&1&6&0&1\\
+10&2&2&4&1\\
+30&7&30&0&1\\
+34&8&26&4&1\\
+38&9&22&8&2\\
+38&9&18&10&1\\
+42&10&18&12&3\\
+42&10&14&14&1\\
+42&12&18&12&1
+\end{array}
+\]
+The entries give twelve classes in all. The only equality $f_1=f_2$ occurs at $14$. For the canonical representative, the occupied $(y,z)$ pairs in each layer perpendicular to the $x$-axis are
+\[
+\begin{array}{r|l}
+x& (y,z)\\\hline
+0&(0,1),\ (1,0),\ (1,2)\\
+1&(0,1),\ (1,0),\ (1,1),\ (1,2),\ (2,1)\\
+2&(1,1)\\
+3&(1,1)
+\end{array}
+\]
+Counting boundary components directly from these coordinates gives
+\[
+\begin{array}{c|rrrrrr|r}
+ &-x&+x&-y&+y&-z&+z&\text{total}\\\hline
+\text{square}&3&5&0&2&2&2&14\\
+\text{domino}&1&0&4&3&3&3&14
+\end{array}
+\]
+Reflection in the physical plane $z=3/2$ sends the lower-corner coordinates by $(x,y,z)\mapsto(x,y,2-z)$ and preserves the set. Hence its full isometry class is a single proper-rotation class. This proves Theorem~\ref{thm:main}.
+
+The segments $(0,1,j)$ to $(1,1,j)$, $j=1,2$, are the two nonmanifold unit edges of this construction. In a normal cross-section, two diagonally opposite cells are occupied. Each of these edges therefore meets four exposed unit squares.
+
+\paragraph{A manifold lower bound.} If the boundary is a topological two-manifold, these singular edges exclude the unique solution at $n=14$. The extended census rules out $16$ and $18$. To test $n=20$, the program \texttt{regular.cpp} uses the run bound from Section~4 with $S=60$. Some direction has at most ten runs, so it suffices to stack layers above connected footprints of at most ten cells. Reject an alternating occupancy pattern around any unit edge: within a layer this is a checkerboard block, and between two layers it is an entering cell adjacent to a leaving cell. All manifold boundaries pass this necessary test.
+
+While extending a stack, discard any coplanar face component in which a square has more than one neighbor. Then each shared edge within a component gives exactly one domino. Retain terminal stacks of surface $60$ with $20$ such joins. The program with argument \texttt{20} finds none, even before a final connectivity test. Thus the least balanced multiplicity for a manifold boundary is at least $22$.
+
+\newpage
+\section{Polycubes with manifold boundary}
+An explicit family of solid tori gives an upper bound for the minimum with manifold boundary.
+
+\begin{theorem}\label{thm:torus}
+For each integer $h\ge4$, there is a solid torus made of $9h$ cubes with $12h$ square faces, $12h$ domino faces and no other faces.
+\end{theorem}
+\begin{figure}[h]
+\centering
+\includegraphics[width=.95\linewidth]{../assets/manifold.pdf}
+\caption{Four copies of the nine-cube module give a solid torus with 48 faces of each kind. The dark cells in the central layer specify the module centers.}
+\end{figure}
+\begin{proof}
+A module centered at the origin consists of the central cube, its six axial neighbors and the two cubes at $(0,0,\pm2)$. Each vertical normal has five square faces. Each horizontal normal has three squares and two dominoes, giving $22$ squares and eight dominoes in all.
+
+Place module centers at $(0,0,0),(3,0,0),(3,3,0),(0,3,0)$ and at $(-3j,0,0)$ for $1\le j\le h-4$. Modules centered three units apart meet at a single square, where their horizontal tips touch. All other pairs are disjoint: a module's central layer is the five-cell cross, and its other layers contain only the central column. There are $h$ joins, the four sides of the cycle and the $h-4$ steps along the tail. At each join two square end faces disappear, and the four pairs of neighboring side squares become four dominoes. All eight of these side squares belong to the two tip cubes. Different tips are distinct, so the changes in the face counts add independently. Thus the counts are $22h-10h=12h$ and $8h+4h=12h$. All $9h$ cubes are distinct.
+
+Each module is a three-ball. The gluing disks on any module are disjoint, and the cycle with its attached path is the graph of all gluings. Gluing along a spanning tree gives a ball; the last join attaches a single orientable handle, giving a solid torus.
+\end{proof}
+The bounds established here for the least common multiplicity with manifold boundary are $22\le n_{\mathrm{man}}\le48$. Its exact value remains undetermined in this paper.
+
+\paragraph{Acknowledgment.} OpenAI Codex assisted with the search, proofs, software and drafting. This is an unrefereed preprint.
+
+\small
+\begin{thebibliography}{2}
+\bibitem{friedman} E. Friedman, ed. \href{https://erich-friedman.github.io/mathmagic/0614.html}{\emph{Math Magic}, June 2014}. G. Sicherman's problem and table of smallest known $n$ for face areas $1$ through $k$, each occurring $n$ times.
+\bibitem{code} Y. Saito. \href{https://github.com/retortpasta/square-domino-polycubes}{\emph{Polycubes with equally many square and domino faces}}. Coordinate data, programs and 3D model accompanying this paper, 2026.
+\end{thebibliography}
+\end{document}
